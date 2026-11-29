@@ -4,6 +4,8 @@ Can a fruit fly's wiring drive a car? A race simulation where a *Drosophila*
 connectome (fixed wiring) is steered around randomly generated 2D tracks.
 The fly trains on many tracks, then gets **one shot** at fresh, unseen ones.
 
+See [CODE_GUIDE.md](CODE_GUIDE.md) for a function-level explanation of every file.
+
 ## Status
 - [x] Step 1: track generator, Gymnasium env, pygame viewer (keyboard)
 - [x] Step 2: dummy MLP controller, CMA-ES `train.py`, one-shot `evaluate.py`
