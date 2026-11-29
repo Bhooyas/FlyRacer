@@ -90,10 +90,10 @@ def main():
 					best_val = v["reward"]
 					save_params(out_path, es.mean, policy=args.policy, generation=gen, val_reward=v["reward"])
 					line += " *saved*"
-				if v["reward"] >= 100:
-					line += " early stopping"
-					print(line, flush=True)
-					break
+				# if v["reward"] >= 100:
+				# 	line += " early stopping"
+				# 	print(line, flush=True)
+				# 	break
 			print(line, flush=True)
 	except KeyboardInterrupt:
 		print("\nInterrupted - best checkpoint so far is kept.")

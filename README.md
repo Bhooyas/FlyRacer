@@ -42,6 +42,12 @@ python inference.py --policy fly               # watch it drive
 ```
 Time the first generation, then tune `--popsize` and `--tracks` (episodes per generation = popsize x tracks).
 
+## Tracks
+`config.TRACK_STYLE = "circuit"` (default): random outline on a coarse grid with long straights,
+hairpins, bays and chicanes, corners rounded, start line on the longest straight.
+`"blob"` is the old smooth-loop generator (easier). Preview either with `python track.py circuit|blob`
+(saves `track_preview.png`, needs matplotlib). Changing the style changes which tracks each seed gives.
+
 ## Env interface
 - Observation: 5 ray distances (-60, -30, 0, 30, 60 deg) + speed, all in 0..1
 - Action: `[steer (-1..1, +1 = right), accelerate (0..1), brake (0..1)]`

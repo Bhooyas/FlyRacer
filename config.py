@@ -1,14 +1,26 @@
 import math
 
 # Track
-TRACK_POINTS = 600                        # samples along the centerline
+TRACK_STYLE = "circuit"                   # "circuit" (straights, hairpins, chicanes) or "blob" (old smooth loops)
+TRACK_POINTS = 900                        # samples along the centerline
 TRACK_WIDTH = 70.0                        # px, full width of the road
 TRACK_BASE_RADIUS = 380.0                 # px, rough size of the loop
 TRACK_HARMONICS = (2, 6)                  # shape = sum of cosine harmonics k=2..6 around a circle
 TRACK_SHAPE_AMPLITUDE = (0.35, 0.8)       # bigger = more wiggly / less circular
 TRACK_MIN_CURVE_RADIUS = 1.3              # x half-width; tighter corners are rejected
 TRACK_MIN_SEPARATION = 1.6                # x width; distinct parts of the track must stay this far apart
-TRACK_MAX_TRIES = 200
+TRACK_MAX_TRIES = 300
+
+# Circuit style
+TRACK_GRID_W = (5, 6)                     # grid columns (min, max)
+TRACK_GRID_H = (3, 5)                     # grid rows (min, max)
+TRACK_CELLS = (9, 15)                     # how many grid cells the outline encloses (min, max)
+TRACK_CELL_SIZE = (150.0, 215.0)          # px, width of each column / height of each row
+TRACK_SNAKE_P = 0.75                      # higher = longer winding corridors, lower = blobbier
+TRACK_CORNERS = (10, 30)                  # accepted number of corners in the outline
+TRACK_JITTER = 10.0 					  # px, random wobble of every corner
+TRACK_CHAMFER_P = 0.3                     # chance a 90 degree corner becomes two 45-degree ones (diagonals)
+TRACK_CORNER_RADIUS = 110.0               # px, cap on how widely a corner is rounded
 
 # Car
 DT = 1.0 / 30.0                           # seconds per env step
@@ -62,7 +74,7 @@ TEST_SEEDS = range(1_00_000, 1_00_020)    # never used for training
 # Training (CMA-ES)
 ES_POPSIZE = 24                           # candidates per generation
 ES_SIGMA0 = 0.5                           # initial search step size
-ES_GENERATIONS = 100
+ES_GENERATIONS = 50
 TRACKS_PER_GEN = 6                        # fresh random training tracks every generation
 EVAL_EVERY = 5                            # generations between validation runs
 
