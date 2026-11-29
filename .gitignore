@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Connectome data: large (the connections CSV is ~160 MB, over GitHub's 100 MB file limit)
+# Download it separately and put it in data/ (see README)
+data/
+
+# Logs and scratch output
+*.log
+track_preview*.png
+runs/
+
+# Trained checkpoints (dummy_params.npz, fly_params.npz) are tiny and ARE tracked
